@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StudyFlow - Your personal academic productivity workspace.">
+    <title>StudyFlow | Student Workspace</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main stylesheet -->
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <span>StudyFlow</span>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">WORKSPACE</p>
+
+                <nav class="navigation">
+                    <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                        <i class="fa-solid fa-border-all"></i>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="#courses" class="nav-link" data-page="courses">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>My Courses</span>
+                    </a>
+
+                    <a href="#assignments" class="nav-link" data-page="assignments">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Assignments</span>
+                    </a>
+
+                    <a href="#planner" class="nav-link" data-page="planner">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span>Study Planner</span>
+                    </a>
+
+                    <a href="#progress" class="nav-link" data-page="progress">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>My Progress</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-tip">
+                    <div class="tip-icon">
+                        <i class="fa-regular fa-lightbulb"></i>
+                    </div>
+                    <h4>Stay consistent!</h4>
+                    <p>Small steps every day lead to big achievements.</p>
+                </div>
+
+                <div class="user-profile">
+                    <div class="avatar">S</div>
+                    <div class="user-info">
+                        <h4>Student</h4>
+                        <p>My workspace</p>
+                    </div>
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <strong>Dashboard</strong>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="today-date" id="todayDate"></div>
+
+                    <button class="icon-button" aria-label="Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- DASHBOARD PAGE -->
+            <section class="page active" id="dashboard">
+
+                <div class="welcome-section">
+                    <div>
+                        <p class="eyebrow">YOUR ACADEMIC SPACE</p>
+                        <h1>Good to see you, Student! <span>✦</span></h1>
+                        <p class="welcome-subtitle">
+                            Here's what's happening with your learning today.
+                        </p>
+                    </div>
+
+                    <button class="primary-button" id="quickAddBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        Add New Task
+                    </button>
+                </div>
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Active Courses</span>
+                            <div class="stat-icon purple">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                        </div>
+                        <h2 id="courseCount">0</h2>
+                        <p>Your current courses</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Pending Tasks</span>
+                            <div class="stat-icon orange">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                        </div>
+                        <h2 id="pendingCount">0</h2>
+                        <p>Tasks to complete</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Completed Tasks</span>
+                            <div class="stat-icon green">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                        </div>
+                        <h2 id="completedCount">0</h2>
+                        <p>Tasks completed</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Study Hours</span>
+                            <div class="stat-icon blue">
+                                <i class="fa-solid fa-hourglass-half"></i>
+                            </div>
+                        </div>
+                        <h2 id="studyHours">0h</h2>
+                        <p>Total recorded hours</p>
+                    </div>
+
+                </div>
+
+                <!-- DASHBOARD CONTENT -->
+                <div class="dashboard-grid">
+
+                    <div class="content-card courses-overview">
+                        <div class="card-heading">
+                            <div>
+                                <h3>My Courses</h3>
+                                <p>Keep track of your learning</p>
+                            </div>
+                            <a href="#courses" class="text-link">View all <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+
+                        <div id="dashboardCourses" class="course-list">
+                            <div class="empty-state">
+                                <i class="fa-solid fa-book-open"></i>
+                                <p>No courses added yet.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card tasks-overview">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Upcoming Tasks</h3>
+                                <p>Things that need your attention</p>
+                            </div>
+                            <a href="#assignments" class="text-link">View all <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+
+                        <div id="dashboardTasks" class="task-list">
+                            <div class="empty-state">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                                <p>No upcoming tasks.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- COURSES PAGE -->
+            <section class="page" id="courses">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">YOUR LEARNING</p>
+                        <h1>My Courses</h1>
+                        <p>Organize and monitor your subjects.</p>
+                    </div>
+                    <button class="primary-button" id="addCourseBtn">
+                        <i class="fa-solid fa-plus"></i> Add Course
+                    </button>
+                </div>
+
+                <div class="course-grid" id="courseGrid"></div>
+            </section>
+
+            <!-- ASSIGNMENTS PAGE -->
+            <section class="page" id="assignments">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">STAY ON TRACK</p>
+                        <h1>Assignments</h1>
+                        <p>Manage your academic tasks and deadlines.</p>
+                    </div>
+                    <button class="primary-button" id="addTaskBtn">
+                        <i class="fa-solid fa-plus"></i> Add Assignment
+                    </button>
+                </div>
+
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-filter="all">All Tasks</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+
+                <div class="content-card">
+                    <div id="assignmentList" class="assignment-list"></div>
+                </div>
+            </section>
+
+            <!-- STUDY PLANNER PAGE -->
+            <section class="page" id="planner">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">PLAN YOUR TIME</p>
+                        <h1>Study Planner</h1>
+                        <p>Build a consistent study routine.</p>
+                    </div>
+                    <button class="primary-button" id="addSessionBtn">
+                        <i class="fa-solid fa-plus"></i> Add Study Session
+                    </button>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Your Study Sessions</h3>
+                            <p>Scheduled learning activities</p>
+                        </div>
+                    </div>
+                    <div id="sessionList" class="session-list"></div>
+                </div>
+            </section>
+
+            <!-- PROGRESS PAGE -->
+            <section class="page" id="progress">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">YOUR ACHIEVEMENTS</p>
+                        <h1>My Progress</h1>
+                        <p>See how far you've come.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Task Completion</span>
+                        <h2 id="completionRate">0%</h2>
+                        <p>Overall completion rate</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Total Study Sessions</span>
+                        <h2 id="totalSessions">0</h2>
+                        <p>Sessions recorded</p>
+                    </div>
+                </div>
+
+                <div class="content-card progress-card">
+                    <h3>Learning Overview</h3>
+                    <p>Your current academic performance</p>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="overallProgress"></div>
+                    </div>
+                    <p id="progressMessage">Start adding tasks to track your progress.</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODAL: WE WILL CONNECT THE FORMS IN JAVASCRIPT -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modalContent">
+            <button class="modal-close" id="modalClose" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
